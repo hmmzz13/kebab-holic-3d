@@ -1,0 +1,542 @@
+'use client'
+
+import { useState, useEffect, useRef } from 'react'
+import dynamic from 'next/dynamic'
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
+import gsap from 'gsap'
+import {
+  Phone, MapPin, Clock, Star, Menu as MenuIcon, X, ArrowRight, ArrowUpRight,
+  ChevronLeft, ChevronRight, Wheat, Flame, Leaf, ShieldCheck, UtensilsCrossed,
+  Zap, Umbrella, Dog, Users, ShoppingBag, Timer, Instagram, Facebook, Quote,
+  Navigation, FlaskConical, Plus,
+} from 'lucide-react'
+
+const Hero3D = dynamic(() => import('@/components/Hero3D'), { ssr: false, loading: () => null })
+
+const LOGO = 'https://customer-assets.emergentagent.com/job_f829ae2d-0846-4b0a-8ac7-36a024f1f4a2/artifacts/tj4rtmfg_logo%20kebabholicc.jpg'
+const PHONE_DISPLAY = '03 88 12 31 43'
+const PHONE_TEL = 'tel:+33388123143'
+const MAPS_DIR = 'https://www.google.com/maps/dir/?api=1&destination=279+Route+de+Schirmeck+67200+Strasbourg'
+const MAPS_EMBED = 'https://www.google.com/maps?q=279%20Route%20de%20Schirmeck%2067200%20Strasbourg&output=embed'
+const ELF_ID = '' // <- ID du widget Elfsight pour la synchro live des avis Google
+
+const IMG = {
+  spit: 'https://images.pexels.com/photos/30328049/pexels-photo-30328049.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+  sandwich: 'https://images.unsplash.com/photo-1554433607-66b5efe9d304?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxrZWJhYiUyMHNhbmR3aWNofGVufDB8fHxibGFja3wxNzgxODgxOTA2fDA&ixlib=rb-4.1.0&q=85',
+  wrap: 'https://images.unsplash.com/photo-1574343635105-4cf2ea136b8b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwzfHxrZWJhYiUyMHNhbmR3aWNofGVufDB8fHxibGFja3wxNzgxODgxOTA2fDA&ixlib=rb-4.1.0&q=85',
+  plate: 'https://images.pexels.com/photos/32986491/pexels-photo-32986491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+  rice: 'https://images.unsplash.com/photo-1576488489579-6967c02c56fc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwzfHxrZWJhYiUyMHBsYXRlfGVufDB8fHxibGFja3wxNzgxODgxOTA2fDA&ixlib=rb-4.1.0&q=85',
+  fries: 'https://images.unsplash.com/photo-1541592391523-5ae8c2c88d10?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwxfHxmcmVuY2glMjBmcmllc3xlbnwwfHx8YmxhY2t8MTc4MTg4MTkwNnww&ixlib=rb-4.1.0&q=85',
+  interior: 'https://images.unsplash.com/photo-1531973968078-9bb02785f13d',
+  restaurant: 'https://images.pexels.com/photos/14803087/pexels-photo-14803087.jpeg',
+  chefDark: 'https://images.unsplash.com/photo-1697659602792-31dcb2a5a4ec',
+  chefSkewer: 'https://images.pexels.com/photos/5779778/pexels-photo-5779778.jpeg',
+  grilled: 'https://images.unsplash.com/photo-1611354609291-69aba96e45df',
+  street: 'https://images.unsplash.com/photo-1589778314823-d1c2bde0a31b',
+}
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 42 },
+  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: i * 0.07, ease: [0.21, 0.5, 0.32, 1] } }),
+}
+
+function Reveal({ children, i = 0, className = '' }) {
+  return (
+    <motion.div className={className} variants={fadeUp} custom={i} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
+      {children}
+    </motion.div>
+  )
+}
+
+function SectionTag({ children }) {
+  return (
+    <div className="inline-flex items-center gap-2 font-mono-lab text-[11px] tracking-[0.35em] text-neon uppercase mb-5">
+      <FlaskConical className="w-4 h-4" />{children}
+    </div>
+  )
+}
+
+function StatCounter({ to, decimals = 0, suffix = '' }) {
+  const ref = useRef(null)
+  const [val, setVal] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const obj = { n: 0 }
+    let tween
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          tween = gsap.to(obj, { n: to, duration: 2, ease: 'power2.out', onUpdate: () => setVal(obj.n) })
+          io.disconnect()
+        }
+      })
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => { io.disconnect(); tween && tween.kill() }
+  }, [to])
+  return <span ref={ref}>{decimals ? val.toFixed(decimals) : Math.round(val)}{suffix}</span>
+}
+
+const CATEGORIES = [
+  { name: 'Kebab', tag: 'Le Produit Pur 99,9%', img: IMG.sandwich },
+  { name: 'Yufka', tag: 'Le Rouleau Ultime', img: IMG.wrap },
+  { name: 'Assiettes', tag: 'Servies généreusement', img: IMG.plate },
+  { name: 'Menus', tag: 'Frites + boisson 33cl', img: IMG.rice },
+  { name: 'Frites', tag: 'Maison & croustillantes', img: IMG.fries },
+  { name: 'Boissons', tag: 'Fraîcheur 33cl', img: IMG.street },
+]
+
+const MENU = {
+  Kebabs: [
+    { n: 'The Shelby', p: '8€', d: 'Döner poulet, crudités, salade, tomate, oignon, chou rouge, sauce blanche maison.' },
+    { n: 'Heisenberg', p: '8€', d: 'Döner bœuf, crudités, salade, tomate, oignon, carotte, maïs, olive, sauce hot maison.' },
+    { n: 'El Patron', p: '8€', d: 'Döner poulet, crudités, salade, tomate, oignon, chou rouge, maïs, sauce blanche + hot maison.' },
+    { n: 'Don Corleon', p: '9€', d: 'Döner mixte, crudités complet, sauce cocktail + extra feta.' },
+  ],
+  Yufka: [
+    { n: 'Small Heath Wrap', p: '8,50€', d: 'Yufka poulet, crudités, salade, carotte, chou rouge, olive, sauce blanche maison.' },
+    { n: 'Montana Wrap', p: '8,50€', d: 'Yufka bœuf, crudités, salade, tomate, oignon, carotte, maïs, olive, sauce cocktail + hot.' },
+    { n: "Cap'n Cook Wrap", p: '8,50€', d: 'Yufka mixte, crudités, salade, tomate, oignon, chou rouge, sauce cocktail maison.' },
+    { n: 'Blue Crystal Wrap', p: '9,50€', d: 'Yufka mixte, crudités complet, sauce blanche + hot + extra feta.' },
+  ],
+  'Créations du Labo': [
+    { n: 'Bombe Heisenberg', p: '10€', d: 'Notre formule exclusive : coque de pain garnie de viandes et fromages fondants au choix avec crudités.' },
+    { n: 'The Blue Bowl', p: '12€', d: 'Formule déconstruite : viande au choix, riz ou boulgour, crudités fraîches et sauce signature.' },
+    { n: 'Lahmacun', p: '6€', d: 'La galette turque garnie. Disponible en menu à 12,50€ avec frites et boisson.' },
+    { n: 'Tacos / Escalope', p: '8,50€', d: 'Viande au choix : döner, viande hachée, escalope de poulet. Menu à 12,50€.' },
+  ],
+}
+
+const ENGAGEMENTS = [
+  { icon: Wheat, t: 'Pain maison', d: 'Pétri et cuit sur place chaque jour pour un goût incomparable.' },
+  { icon: Flame, t: 'Viande préparée sur place', d: 'Marinée et grillée maison, jamais industrielle.' },
+  { icon: Leaf, t: 'Produits frais', d: 'Crudités et ingrédients sélectionnés avec exigence.' },
+  { icon: ShieldCheck, t: 'Hygiène irréprochable', d: 'Une propreté de laboratoire à chaque étape.' },
+  { icon: UtensilsCrossed, t: 'Portions généreuses', d: 'On ne compte pas la viande, on régale.' },
+  { icon: Zap, t: 'Service rapide', d: 'La qualité premium, sans le temps d’attente.' },
+]
+
+const SERVICES = [
+  { icon: Umbrella, t: 'Toit-terrasse' },
+  { icon: Dog, t: 'Chiens autorisés à l’extérieur' },
+  { icon: Users, t: 'Repas en famille' },
+  { icon: UtensilsCrossed, t: 'Sur place' },
+  { icon: ShoppingBag, t: 'À emporter' },
+  { icon: Timer, t: 'Service rapide' },
+]
+
+const GALLERY = [
+  { src: IMG.sandwich, tall: true }, { src: IMG.grilled, tall: false }, { src: IMG.plate, tall: false },
+  { src: IMG.chefSkewer, tall: true }, { src: IMG.wrap, tall: false }, { src: IMG.fries, tall: true },
+  { src: IMG.interior, tall: false }, { src: IMG.rice, tall: false }, { src: IMG.street, tall: true },
+  { src: IMG.chefDark, tall: false }, { src: IMG.restaurant, tall: false }, { src: IMG.spit, tall: true },
+]
+
+const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
+const NAV = [
+  { label: 'Accueil', href: '#accueil' }, { label: 'À propos', href: '#apropos' },
+  { label: 'Menu', href: '#produits' }, { label: 'Avis', href: '#avis' },
+  { label: 'Galerie', href: '#galerie' }, { label: 'Contact', href: '#infos' },
+]
+
+function Stars({ n = 5, className = 'w-4 h-4' }) {
+  return (
+    <div className="flex items-center gap-0.5">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} className={`${className} ${i < n ? 'fill-[#9dff3c] text-[#9dff3c]' : 'text-zinc-700'}`} />
+      ))}
+    </div>
+  )
+}
+
+export default function App() {
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [tab, setTab] = useState('Kebabs')
+  const [lightbox, setLightbox] = useState(null)
+  const [reviews, setReviews] = useState(null)
+  const [rating, setRating] = useState(4.9)
+  const [total, setTotal] = useState(143)
+  const [rIndex, setRIndex] = useState(0)
+  const today = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1
+
+  const aboutRef = useRef(null)
+  const { scrollYProgress } = useScroll({ target: aboutRef, offset: ['start end', 'end start'] })
+  const aboutY = useTransform(scrollYProgress, [0, 1], ['-8%', '12%'])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    window.addEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    fetch('/api/google-reviews').then((r) => r.json()).then((d) => {
+      if (d?.reviews?.length) { setReviews(d.reviews); setRating(d.rating); setTotal(d.total) }
+    }).catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    if (ELF_ID) {
+      const s = document.createElement('script')
+      s.src = 'https://static.elfsight.com/platform/platform.js'
+      s.async = true
+      document.body.appendChild(s)
+    }
+  }, [])
+
+  const revs = reviews || []
+  useEffect(() => {
+    if (!revs.length) return
+    const id = setInterval(() => setRIndex((p) => (p + 1) % revs.length), 5000)
+    return () => clearInterval(id)
+  }, [revs.length])
+
+  return (
+    <div className="relative bg-[#050505] text-zinc-100">
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-black/80 backdrop-blur-xl border-b border-white/5 py-3' : 'bg-transparent py-5'}`}>
+        <nav className="container flex items-center justify-between">
+          <a href="#accueil" className="flex items-center gap-3 group">
+            <img src={LOGO} alt="KEBAB HOLIC" className="w-10 h-10 rounded-md object-cover ring-1 ring-[#9dff3c]/40 group-hover:ring-[#9dff3c] transition" />
+            <span className="font-display text-xl tracking-wide"><span className="text-white">KEBAB</span><span className="text-neon">HOLIC</span></span>
+          </a>
+          <div className="hidden lg:flex items-center gap-8">
+            {NAV.map((n) => (<a key={n.href} href={n.href} className="text-sm font-medium text-zinc-300 hover:text-[#9dff3c] transition relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-[#9dff3c] hover:after:w-full after:transition-all">{n.label}</a>))}
+          </div>
+          <div className="hidden lg:flex items-center gap-3">
+            <a href={PHONE_TEL} className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-full bg-[#9dff3c] text-black hover:bg-white transition neon-glow"><Phone className="w-4 h-4" /> Commander</a>
+          </div>
+          <button className="lg:hidden text-white" onClick={() => setMenuOpen(true)} aria-label="Menu"><MenuIcon className="w-7 h-7" /></button>
+        </nav>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl lg:hidden flex flex-col">
+            <div className="container flex items-center justify-between py-5">
+              <span className="font-display text-xl"><span className="text-white">KEBAB</span><span className="text-neon">HOLIC</span></span>
+              <button onClick={() => setMenuOpen(false)} aria-label="Fermer"><X className="w-7 h-7 text-white" /></button>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-7 flex-1">
+              {NAV.map((n) => (<a key={n.href} href={n.href} onClick={() => setMenuOpen(false)} className="font-display text-3xl text-zinc-200 hover:text-[#9dff3c] transition">{n.label}</a>))}
+              <a href={PHONE_TEL} className="mt-4 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#9dff3c] text-black font-semibold"><Phone className="w-5 h-5" /> {PHONE_DISPLAY}</a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <section id="accueil" className="relative min-h-screen flex items-center overflow-hidden">
+        <div className="absolute inset-0 z-0"><Hero3D /></div>
+        <div className="absolute inset-0 z-[1] pointer-events-none grain opacity-60" />
+        <div className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(124,255,30,0.10),_transparent_55%)]" />
+        <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-black/70 via-transparent to-black" />
+        <div className="container relative z-10 pt-28 pb-20">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.21, 0.5, 0.32, 1] }} className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 font-mono-lab text-xs tracking-[0.3em] text-neon uppercase mb-6 glass px-4 py-2 rounded-full"><span className="w-2 h-2 rounded-full bg-[#9dff3c] animate-pulse" /> Say my name. Eat my kebab.</div>
+            <h1 className="font-display leading-[0.92] tracking-tight">
+              <span className="block text-6xl sm:text-7xl md:text-8xl text-white">KEBAB</span>
+              <span className="block text-6xl sm:text-7xl md:text-8xl text-neon">HOLIC</span>
+            </h1>
+            <p className="mt-6 text-xl md:text-2xl text-zinc-200 font-medium">Le goût authentique du kebab fait maison à Strasbourg.</p>
+            <p className="mt-4 text-zinc-400 max-w-xl leading-relaxed">Pain maison, viande préparée sur place, ingrédients frais et qualité premium.</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href="#infos" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#9dff3c] text-black font-semibold hover:bg-white transition neon-glow">Commander <ArrowRight className="w-4 h-4" /></a>
+              <a href={PHONE_TEL} className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-[#9dff3c] hover:text-[#9dff3c] transition glass"><Phone className="w-4 h-4" /> Nous appeler</a>
+              <a href="#produits" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-[#9dff3c] hover:text-[#9dff3c] transition glass">Voir le menu</a>
+            </div>
+            <div className="mt-10 flex items-center gap-4"><Stars n={5} /><span className="text-sm text-zinc-300"><span className="text-white font-bold">4,9/5</span> · 143 avis Google</span></div>
+          </motion.div>
+        </div>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+          <span className="font-mono-lab text-[10px] tracking-[0.3em] text-zinc-500 uppercase">Scroll</span>
+          <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.6 }} className="w-px h-10 bg-gradient-to-b from-[#9dff3c] to-transparent" />
+        </motion.div>
+      </section>
+
+      <section id="apropos" ref={aboutRef} className="relative py-28 overflow-hidden">
+        <div className="container grid lg:grid-cols-2 gap-14 items-center">
+          <Reveal>
+            <div className="relative">
+              <div className="absolute -inset-3 rounded-3xl bg-[#9dff3c]/10 blur-2xl" />
+              <motion.div style={{ y: aboutY }} className="relative rounded-3xl overflow-hidden ring-1 ring-white/10">
+                <img src={IMG.chefSkewer} alt="Préparation maison KEBAB HOLIC" className="w-full h-[520px] object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                <div className="absolute bottom-5 left-5 glass rounded-2xl px-5 py-4 neon-border">
+                  <div className="font-display text-4xl text-neon"><StatCounter to={100} suffix="%" /></div>
+                  <div className="text-xs text-zinc-300 tracking-wide">Fait maison</div>
+                </div>
+              </motion.div>
+            </div>
+          </Reveal>
+          <div>
+            <Reveal><SectionTag>À propos</SectionTag></Reveal>
+            <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl leading-tight mb-6">Une passion pour le <span className="text-neon">vrai kebab</span></h2></Reveal>
+            <Reveal i={2}>
+              <div className="space-y-4 text-zinc-400 leading-relaxed">
+                <p>Chez <span className="text-white font-semibold">KEBAB HOLIC</span>, nous préparons nos produits avec soin afin d’offrir une expérience authentique.</p>
+                <p>Notre <span className="text-zinc-200">pain est préparé sur place</span>. Nos <span className="text-zinc-200">viandes sont sélectionnées</span> avec exigence. Nos recettes mettent en valeur des ingrédients frais et de qualité.</p>
+                <p>Notre objectif est simple : proposer un kebab <span className="text-neon">généreux, savoureux et irréprochable</span>.</p>
+              </div>
+            </Reveal>
+            <Reveal i={3}>
+              <div className="mt-9 grid grid-cols-3 gap-4">
+                {[{ v: 4.9, d: 1, s: '/5', l: 'Note Google' }, { v: 143, d: 0, s: '+', l: 'Avis clients' }, { v: 7, d: 0, s: 'j/7', l: 'Ouvert' }].map((st, k) => (
+                  <div key={k} className="glass rounded-2xl p-4 text-center">
+                    <div className="font-display text-3xl text-white"><StatCounter to={st.v} decimals={st.d} suffix={st.s} /></div>
+                    <div className="text-[11px] text-zinc-500 tracking-wide mt-1 uppercase">{st.l}</div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="produits" className="relative py-28">
+        <div className="container">
+          <div className="text-center mb-14">
+            <Reveal><SectionTag>Nos produits phares</SectionTag></Reveal>
+            <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl">Le menu <span className="text-neon">#KEBABHOLIC</span></h2></Reveal>
+            <Reveal i={2}><p className="text-zinc-500 mt-4 max-w-xl mx-auto">Des recettes signatures inventées au labo. Ou compose le tien au choix.</p></Reveal>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-5 mb-20">
+            {CATEGORIES.map((c, i) => (
+              <Reveal key={c.name} i={i % 3}>
+                <div className="group relative rounded-2xl overflow-hidden ring-1 ring-white/10 h-56 md:h-64">
+                  <img src={c.img} alt={c.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+                  <div className="absolute inset-0 group-hover:neon-border transition" />
+                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                    <div className="font-mono-lab text-[10px] tracking-[0.25em] text-neon uppercase mb-1">{c.tag}</div>
+                    <h3 className="font-display text-2xl md:text-3xl text-white">{c.name}</h3>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal>
+            <div className="flex flex-wrap justify-center gap-2 mb-10">
+              {Object.keys(MENU).map((k) => (<button key={k} onClick={() => setTab(k)} className={`px-5 py-2.5 rounded-full text-sm font-semibold transition ${tab === k ? 'bg-[#9dff3c] text-black neon-glow' : 'glass text-zinc-300 hover:text-white'}`}>{k}</button>))}
+            </div>
+          </Reveal>
+          <AnimatePresence mode="wait">
+            <motion.div key={tab} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }} className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+              {MENU[tab].map((item) => (
+                <div key={item.n} className="group glass rounded-2xl p-6 hover:neon-border transition">
+                  <div className="flex items-baseline justify-between gap-4 mb-2">
+                    <h3 className="font-display text-xl text-white group-hover:text-[#9dff3c] transition">{item.n}</h3>
+                    <span className="font-display text-lg text-neon whitespace-nowrap">{item.p}</span>
+                  </div>
+                  <p className="text-sm text-zinc-400 leading-relaxed">{item.d}</p>
+                </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+          <Reveal><p className="text-center text-zinc-500 text-sm mt-10 font-mono-lab tracking-wide"><Plus className="inline w-4 h-4 text-neon" /> Menu : 1 frites/boulgour/salade + 1 boisson 33cl — Extra frites ou feta +1€</p></Reveal>
+        </div>
+      </section>
+
+      <section id="avis" className="relative py-28 bg-gradient-to-b from-transparent via-[#0a0d08] to-transparent">
+        <div className="container">
+          <div className="text-center mb-14">
+            <Reveal><SectionTag>Avis Google</SectionTag></Reveal>
+            <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl">Excellent selon nos clients</h2></Reveal>
+          </div>
+          <div className="grid lg:grid-cols-3 gap-6 items-stretch">
+            <Reveal>
+              <div className="glass rounded-3xl p-8 h-full flex flex-col justify-center items-center text-center neon-border">
+                <div className="flex items-center gap-2 mb-3">
+                  <svg className="w-7 h-7" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                  <span className="text-zinc-300 font-medium">Google</span>
+                </div>
+                <div className="font-display text-7xl text-white leading-none"><StatCounter to={rating} decimals={1} /></div>
+                <Stars n={5} className="w-5 h-5 my-3" />
+                <div className="text-zinc-400 text-sm"><span className="text-neon font-semibold"><StatCounter to={total} />+</span> avis vérifiés</div>
+                <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#9dff3c]/10 text-neon text-xs font-mono-lab tracking-wider">★★★★★ EXCELLENT</div>
+              </div>
+            </Reveal>
+            <Reveal i={1} className="lg:col-span-2">
+              <div className="glass rounded-3xl p-8 h-full flex flex-col justify-between relative overflow-hidden">
+                <Quote className="absolute -top-2 -right-2 w-28 h-28 text-[#9dff3c]/5" />
+                <div className="min-h-[200px] flex items-center">
+                  <AnimatePresence mode="wait">
+                    {revs.length > 0 && (
+                      <motion.div key={rIndex} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.5 }}>
+                        <Stars n={revs[rIndex].rating} className="w-4 h-4 mb-4" />
+                        <p className="text-lg md:text-xl text-zinc-200 leading-relaxed mb-6">&ldquo;{revs[rIndex].text}&rdquo;</p>
+                        <div className="flex items-center gap-3">
+                          <div className="w-11 h-11 rounded-full flex items-center justify-center font-display text-lg text-white" style={{ background: revs[rIndex].color }}>{revs[rIndex].initial}</div>
+                          <div>
+                            <div className="text-white font-semibold text-sm">{revs[rIndex].author}</div>
+                            <div className="text-zinc-500 text-xs">{revs[rIndex].time} · Avis Google</div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+                <div className="flex items-center justify-between mt-6">
+                  <div className="flex gap-1.5">{revs.map((_, i) => (<button key={i} onClick={() => setRIndex(i)} className={`h-1.5 rounded-full transition-all ${i === rIndex ? 'w-7 bg-[#9dff3c]' : 'w-1.5 bg-zinc-700'}`} aria-label={`Avis ${i + 1}`} />))}</div>
+                  <div className="flex gap-2">
+                    <button onClick={() => setRIndex((p) => (p - 1 + revs.length) % revs.length)} className="w-10 h-10 rounded-full glass flex items-center justify-center hover:text-[#9dff3c] transition" aria-label="Précédent"><ChevronLeft className="w-5 h-5" /></button>
+                    <button onClick={() => setRIndex((p) => (p + 1) % revs.length)} className="w-10 h-10 rounded-full glass flex items-center justify-center hover:text-[#9dff3c] transition" aria-label="Suivant"><ChevronRight className="w-5 h-5" /></button>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+          {ELF_ID && (<div className="mt-10"><div className={`elfsight-app-${ELF_ID}`} data-elfsight-app-lazy /></div>)}
+        </div>
+      </section>
+
+      <section className="relative py-28">
+        <div className="container">
+          <div className="text-center mb-14">
+            <Reveal><SectionTag>Nos engagements</SectionTag></Reveal>
+            <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl">La formule <span className="text-neon">99,9% pure</span></h2></Reveal>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {ENGAGEMENTS.map((e, i) => {
+              const Icon = e.icon
+              return (
+                <Reveal key={e.t} i={i % 3}>
+                  <div className="group glass rounded-2xl p-7 h-full hover:neon-border transition hover:-translate-y-1 duration-300">
+                    <div className="w-14 h-14 rounded-xl bg-[#9dff3c]/10 flex items-center justify-center mb-5 group-hover:bg-[#9dff3c] transition"><Icon className="w-7 h-7 text-[#9dff3c] group-hover:text-black transition" /></div>
+                    <h3 className="font-display text-xl text-white mb-2">{e.t}</h3>
+                    <p className="text-sm text-zinc-400 leading-relaxed">{e.d}</p>
+                  </div>
+                </Reveal>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="galerie" className="relative py-28">
+        <div className="container">
+          <div className="text-center mb-14">
+            <Reveal><SectionTag>Galerie</SectionTag></Reveal>
+            <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl">L’expérience en images</h2></Reveal>
+          </div>
+          <div className="columns-2 md:columns-3 lg:columns-4 gap-4">
+            {GALLERY.map((g, i) => (
+              <motion.button key={i} onClick={() => setLightbox(g.src)} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.5, delay: (i % 4) * 0.06 }} className={`group relative mb-4 w-full block rounded-2xl overflow-hidden ring-1 ring-white/10 ${g.tall ? 'aspect-[3/4]' : 'aspect-square'}`}>
+                <img src={g.src} alt={`Galerie KEBAB HOLIC ${i + 1}`} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center"><Plus className="w-8 h-8 text-[#9dff3c]" /></div>
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setLightbox(null)} className="fixed inset-0 z-[80] bg-black/95 backdrop-blur flex items-center justify-center p-6">
+            <button className="absolute top-6 right-6 text-white hover:text-[#9dff3c]" onClick={() => setLightbox(null)}><X className="w-8 h-8" /></button>
+            <motion.img initial={{ scale: 0.9 }} animate={{ scale: 1 }} src={lightbox} alt="" className="max-h-[85vh] max-w-[90vw] rounded-2xl ring-1 ring-[#9dff3c]/30 object-contain" onClick={(e) => e.stopPropagation()} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <section className="relative py-24 bg-gradient-to-b from-transparent via-[#0a0d08] to-transparent">
+        <div className="container">
+          <div className="text-center mb-12">
+            <Reveal><SectionTag>Services</SectionTag></Reveal>
+            <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl">Pensé pour vous</h2></Reveal>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {SERVICES.map((s, i) => {
+              const Icon = s.icon
+              return (<Reveal key={s.t} i={i % 6}><div className="glass rounded-2xl p-6 text-center h-full flex flex-col items-center justify-center gap-3 hover:neon-border transition"><Icon className="w-8 h-8 text-[#9dff3c]" /><span className="text-sm text-zinc-200 font-medium leading-tight">{s.t}</span></div></Reveal>)
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="infos" className="relative py-28">
+        <div className="container grid lg:grid-cols-2 gap-10">
+          <div>
+            <Reveal><SectionTag>Informations</SectionTag></Reveal>
+            <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl mb-8">Venez nous voir</h2></Reveal>
+            <Reveal i={2}>
+              <div className="space-y-4">
+                <div className="glass rounded-2xl p-5 flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-[#9dff3c]/10 flex items-center justify-center shrink-0"><MapPin className="w-5 h-5 text-[#9dff3c]" /></div>
+                  <div><div className="text-xs text-zinc-500 uppercase tracking-wide mb-0.5">Adresse</div><div className="text-white font-medium">279 Route de Schirmeck<br />67200 Strasbourg</div></div>
+                </div>
+                <div className="glass rounded-2xl p-5 flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-[#9dff3c]/10 flex items-center justify-center shrink-0"><Phone className="w-5 h-5 text-[#9dff3c]" /></div>
+                  <div><div className="text-xs text-zinc-500 uppercase tracking-wide mb-0.5">Téléphone</div><a href={PHONE_TEL} className="text-white font-medium hover:text-[#9dff3c] transition">{PHONE_DISPLAY}</a></div>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal i={3}>
+              <div className="flex flex-wrap gap-3 mt-5">
+                <a href={MAPS_DIR} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#9dff3c] text-black font-semibold hover:bg-white transition neon-glow"><Navigation className="w-4 h-4" /> Itinéraire Google Maps</a>
+                <a href={PHONE_TEL} className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-[#9dff3c] hover:text-[#9dff3c] transition glass"><Phone className="w-4 h-4" /> Appeler maintenant</a>
+              </div>
+            </Reveal>
+            <Reveal i={4}>
+              <div className="glass rounded-2xl p-6 mt-6">
+                <div className="flex items-center gap-2 mb-4"><Clock className="w-5 h-5 text-[#9dff3c]" /><h3 className="font-display text-xl text-white">Horaires d’ouverture</h3></div>
+                <ul className="divide-y divide-white/5">
+                  {DAYS.map((d, i) => (
+                    <li key={d} className={`flex items-center justify-between py-2.5 text-sm ${i === today ? 'text-[#9dff3c] font-semibold' : 'text-zinc-300'}`}>
+                      <span className="flex items-center gap-2">{d}{i === today && <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#9dff3c]/15 font-mono-lab tracking-wider">AUJOURD&rsquo;HUI</span>}</span>
+                      <span>11h30 – 23h00</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+          <Reveal i={2}>
+            <div className="relative rounded-3xl overflow-hidden ring-1 ring-white/10 h-full min-h-[500px] neon-border">
+              <iframe title="KEBAB HOLIC — 279 Route de Schirmeck, Strasbourg" src={MAPS_EMBED} width="100%" height="100%" className="absolute inset-0 w-full h-full" style={{ border: 0, filter: 'invert(92%) hue-rotate(180deg) brightness(0.95) contrast(0.92) saturate(0.7)' }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+              <div className="absolute top-4 left-4 glass rounded-xl px-4 py-3 flex items-center gap-3 pointer-events-none">
+                <img src={LOGO} alt="KEBAB HOLIC" className="w-9 h-9 rounded-md object-cover ring-1 ring-[#9dff3c]/50" />
+                <div><div className="text-white font-display text-sm leading-none">KEBAB HOLIC</div><div className="text-zinc-400 text-[11px] mt-1">279 Rte de Schirmeck</div></div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <footer className="relative border-t border-white/5 bg-black pt-16 pb-8">
+        <div className="container">
+          <div className="grid md:grid-cols-4 gap-10 mb-12">
+            <div>
+              <div className="flex items-center gap-3 mb-4"><img src={LOGO} alt="KEBAB HOLIC" className="w-11 h-11 rounded-md object-cover ring-1 ring-[#9dff3c]/40" /><span className="font-display text-xl"><span className="text-white">KEBAB</span><span className="text-neon">HOLIC</span></span></div>
+              <p className="text-sm text-zinc-500 leading-relaxed mb-4">Le goût authentique du kebab fait maison à Strasbourg. Say my name. Eat my kebab.</p>
+              <div className="flex gap-3"><a href="#" className="w-10 h-10 rounded-full glass flex items-center justify-center hover:text-[#9dff3c] transition" aria-label="Instagram"><Instagram className="w-5 h-5" /></a><a href="#" className="w-10 h-10 rounded-full glass flex items-center justify-center hover:text-[#9dff3c] transition" aria-label="Facebook"><Facebook className="w-5 h-5" /></a></div>
+            </div>
+            <div>
+              <h4 className="font-display text-lg text-white mb-4">Coordonnées</h4>
+              <ul className="space-y-3 text-sm text-zinc-400">
+                <li className="flex items-start gap-2"><MapPin className="w-4 h-4 text-[#9dff3c] mt-0.5 shrink-0" /> 279 Route de Schirmeck, 67200 Strasbourg</li>
+                <li className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#9dff3c] shrink-0" /> <a href={PHONE_TEL} className="hover:text-[#9dff3c]">{PHONE_DISPLAY}</a></li>
+                <li className="flex items-center gap-2"><Clock className="w-4 h-4 text-[#9dff3c] shrink-0" /> 7j/7 · 11h30 – 23h00</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-display text-lg text-white mb-4">Liens rapides</h4>
+              <ul className="space-y-2.5 text-sm text-zinc-400">{NAV.map((n) => (<li key={n.href}><a href={n.href} className="hover:text-[#9dff3c] transition">{n.label}</a></li>))}</ul>
+            </div>
+            <div>
+              <h4 className="font-display text-lg text-white mb-4">Nous trouver</h4>
+              <a href={MAPS_DIR} target="_blank" rel="noreferrer" className="block rounded-xl overflow-hidden ring-1 ring-white/10 group relative">
+                <iframe title="Carte footer" src={MAPS_EMBED} width="100%" height="140" style={{ border: 0, filter: 'invert(92%) hue-rotate(180deg) brightness(0.95) contrast(0.92) saturate(0.7)', pointerEvents: 'none' }} loading="lazy" />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition bg-black/40"><span className="inline-flex items-center gap-1 text-[#9dff3c] text-sm font-semibold">Ouvrir <ArrowUpRight className="w-4 h-4" /></span></div>
+              </a>
+            </div>
+          </div>
+          <div className="border-t border-white/5 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-zinc-600">
+            <p>© {new Date().getFullYear()} KEBAB HOLIC · Tous droits réservés.</p>
+            <p className="font-mono-lab tracking-wider">Kebab · Strasbourg · Route de Schirmeck</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
