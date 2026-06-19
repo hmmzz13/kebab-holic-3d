@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import dynamic from 'next/dynamic'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import gsap from 'gsap'
 import {
@@ -11,7 +10,10 @@ import {
   Navigation, FlaskConical, Plus,
 } from 'lucide-react'
 
-const Hero3D = dynamic(() => import('@/components/Hero3D'), { ssr: false, loading: () => null })
+// Vraie vidéo HD (broche de viande qui tourne) + secours + poster réel
+const HERO_VIDEO = 'https://assets.mixkit.co/videos/17701/17701-720.mp4'
+const HERO_VIDEO_ALT = 'https://cdn.coverr.co/videos/coverr-meat-grilling-outdoors-6025/1080p.mp4'
+const HERO_POSTER = 'https://images.pexels.com/photos/30328049/pexels-photo-30328049.png?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1600'
 
 const LOGO = 'https://customer-assets.emergentagent.com/job_f829ae2d-0846-4b0a-8ac7-36a024f1f4a2/artifacts/tj4rtmfg_logo%20kebabholicc.jpg'
 const PHONE_DISPLAY = '03 88 12 31 43'
@@ -152,6 +154,7 @@ function Stars({ n = 5, className = 'w-4 h-4' }) {
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false)
+  const [intro, setIntro] = useState(true)
   const [menuOpen, setMenuOpen] = useState(false)
   const [tab, setTab] = useState('Kebabs')
   const [lightbox, setLightbox] = useState(null)
@@ -169,6 +172,15 @@ export default function App() {
     const onScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = 'hidden'
+    const t = setTimeout(() => {
+      setIntro(false)
+      document.body.style.overflow = ''
+    }, 2300)
+    return () => { clearTimeout(t); document.body.style.overflow = '' }
   }, [])
 
   useEffect(() => {
@@ -195,6 +207,21 @@ export default function App() {
 
   return (
     <div className="relative bg-[#050505] text-zinc-100">
+      {/* INTRO CINÉMATOGRAPHIQUE */}
+      <AnimatePresence>
+        {intro && (
+          <motion.div key="intro" initial={{ opacity: 1 }} exit={{ y: '-100%' }} transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }} className="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center overflow-hidden">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(124,255,30,0.12),_transparent_60%)]" />
+            <motion.img src={LOGO} alt="KEBAB HOLIC" initial={{ scale: 0.55, opacity: 0, filter: 'blur(10px)' }} animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }} transition={{ duration: 0.9, ease: 'easeOut' }} className="w-28 h-28 rounded-2xl object-cover ring-2 ring-[#9dff3c]/50 neon-glow relative" />
+            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6 }} className="mt-6 font-display text-3xl md:text-4xl tracking-wide relative"><span className="text-white">KEBAB</span><span className="text-neon">HOLIC</span></motion.div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85, duration: 0.6 }} className="mt-3 font-mono-lab text-[10px] tracking-[0.42em] text-zinc-500 uppercase relative">Say my name. Eat my kebab.</motion.div>
+            <div className="mt-7 h-[2px] w-52 bg-white/10 overflow-hidden rounded-full relative">
+              <motion.div initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: 2, ease: 'easeInOut' }} className="h-full bg-[#9dff3c]" />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-black/80 backdrop-blur-xl border-b border-white/5 py-3' : 'bg-transparent py-5'}`}>
         <nav className="container flex items-center justify-between">
           <a href="#accueil" className="flex items-center gap-3 group">
@@ -227,10 +254,16 @@ export default function App() {
       </AnimatePresence>
 
       <section id="accueil" className="relative min-h-screen flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0"><Hero3D /></div>
-        <div className="absolute inset-0 z-[1] pointer-events-none grain opacity-60" />
-        <div className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(124,255,30,0.10),_transparent_55%)]" />
-        <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-black/70 via-transparent to-black" />
+        <div className="absolute inset-0 z-0">
+          <video className="w-full h-full object-cover" autoPlay muted loop playsInline preload="auto" poster={HERO_POSTER}>
+            <source src={HERO_VIDEO} type="video/mp4" />
+            <source src={HERO_VIDEO_ALT} type="video/mp4" />
+          </video>
+        </div>
+        <div className="absolute inset-0 z-[1] pointer-events-none grain opacity-40" />
+        <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-black/90 via-black/55 to-black/25" />
+        <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-black/60 via-transparent to-black" />
+        <div className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(circle_at_72%_45%,_rgba(124,255,30,0.16),_transparent_55%)]" />
         <div className="container relative z-10 pt-28 pb-20">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.21, 0.5, 0.32, 1] }} className="max-w-2xl">
             <div className="inline-flex items-center gap-2 font-mono-lab text-xs tracking-[0.3em] text-neon uppercase mb-6 glass px-4 py-2 rounded-full"><span className="w-2 h-2 rounded-full bg-[#9dff3c] animate-pulse" /> Say my name. Eat my kebab.</div>
