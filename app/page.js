@@ -255,7 +255,7 @@ export default function App() {
 
       <section id="accueil" className="relative min-h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <video className="w-full h-full object-cover" autoPlay muted loop playsInline preload="auto" poster={HERO_POSTER}>
+          <video className="w-full h-full object-cover animate-kenburns" autoPlay muted loop playsInline preload="auto" poster={HERO_POSTER}>
             <source src={HERO_VIDEO} type="video/mp4" />
             <source src={HERO_VIDEO_ALT} type="video/mp4" />
           </video>

@@ -117,3 +117,13 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #3a3a3a;
 }
+
+@keyframes kenburns {
+  0% { transform: scale(1.06); }
+  100% { transform: scale(1.2); }
+}
+.animate-kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+  transform-origin: 62% 50%;
+  will-change: transform;
+}
