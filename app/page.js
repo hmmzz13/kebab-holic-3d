@@ -14,6 +14,15 @@ import {
 // Photo bannière fournie par le client (assortiment KEBAB HOLIC)
 const HERO_IMG = 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/bimbnftw_imgi_77_image.webp'
 
+// Vraies photos produits du client
+const PIMG = {
+  p1: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/hlo85rcc_imgi_47_image.webp',
+  p2: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/4bomexg7_imgi_46_image.webp',
+  p3: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/gfwluovb_imgi_52_image.webp',
+  p4: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/f3haf1zr_imgi_54_image.jpg',
+  p5: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/ipdks6x5_imgi_125_image.jpg',
+}
+
 const LOGO = 'https://customer-assets.emergentagent.com/job_f829ae2d-0846-4b0a-8ac7-36a024f1f4a2/artifacts/tj4rtmfg_logo%20kebabholicc.jpg'
 const PHONE_DISPLAY = '03 88 12 31 43'
 const PHONE_TEL = 'tel:+33388123143'
@@ -90,16 +99,16 @@ const CATEGORIES = [
 
 const MENU = {
   Kebabs: [
-    { n: 'The Shelby', p: '8€', d: 'Döner poulet, crudités, salade, tomate, oignon, chou rouge, sauce blanche maison.' },
-    { n: 'Heisenberg', p: '8€', d: 'Döner bœuf, crudités, salade, tomate, oignon, carotte, maïs, olive, sauce hot maison.' },
-    { n: 'El Patron', p: '8€', d: 'Döner poulet, crudités, salade, tomate, oignon, chou rouge, maïs, sauce blanche + hot maison.' },
-    { n: 'Don Corleon', p: '9€', d: 'Döner mixte, crudités complet, sauce cocktail + extra feta.' },
+    { n: 'The Shelby', p: '8€', img: PIMG.p2, d: 'Döner poulet, crudités, salade, tomate, oignon, chou rouge, sauce blanche maison.' },
+    { n: 'Heisenberg', p: '8€', img: PIMG.p2, d: 'Döner bœuf, crudités, salade, tomate, oignon, carotte, maïs, olive, sauce hot maison.' },
+    { n: 'El Patron', p: '8€', img: PIMG.p1, d: 'Döner poulet, crudités, salade, tomate, oignon, chou rouge, maïs, sauce blanche + hot maison.' },
+    { n: 'Don Corleon', p: '9€', img: PIMG.p1, d: 'Döner mixte, crudités complet, sauce cocktail + extra feta.' },
   ],
   'Yufka / Wraps': [
-    { n: 'Small Heath Wrap', p: '8,50€', d: 'Yufka poulet, crudités, salade, carotte, chou rouge, olive, sauce blanche maison.' },
-    { n: 'Montana Wrap', p: '8,50€', d: 'Yufka bœuf, crudités, salade, tomate, oignon, carotte, maïs, olive, sauce cocktail + hot.' },
-    { n: "Cap'n Cook Wrap", p: '8,50€', d: 'Yufka mixte, crudités, salade, tomate, oignon, chou rouge, sauce cocktail maison.' },
-    { n: 'Blue Crystal Wrap', p: '9,50€', d: 'Yufka mixte, crudités complet, sauce blanche + hot + extra feta.' },
+    { n: 'Small Heath Wrap', p: '8,50€', img: PIMG.p3, d: 'Yufka poulet, crudités, salade, carotte, chou rouge, olive, sauce blanche maison.' },
+    { n: 'Montana Wrap', p: '8,50€', img: PIMG.p3, d: 'Yufka bœuf, crudités, salade, tomate, oignon, carotte, maïs, olive, sauce cocktail + hot.' },
+    { n: "Cap'n Cook Wrap", p: '8,50€', img: PIMG.p3, d: 'Yufka mixte, crudités, salade, tomate, oignon, chou rouge, sauce cocktail maison.' },
+    { n: 'Blue Crystal Wrap', p: '9,50€', img: PIMG.p3, d: 'Yufka mixte, crudités complet, sauce blanche + hot + extra feta.' },
   ],
   'Créations du Labo': [
     { n: 'Bombe Heisenberg', p: '10€', d: 'Coque de pain garnie de viandes et fromages fondants au choix avec crudités. Menu à 13€.' },
@@ -113,8 +122,8 @@ const MENU = {
     { n: 'Sandwich Escalope', p: '8,50€', d: 'Escalope de poulet panée maison, crudités et sauces. Menu à 12,50€.' },
   ],
   Menus: [
-    { n: 'Le Menu Kebab', p: '12€', d: 'Le kebab signature + 1 frites/boulgour/salade + 1 boisson 33cl.' },
-    { n: 'Le Menu Yufka', p: '12,50€', d: 'Le wrap yufka + 1 frites/boulgour/salade + 1 boisson 33cl.' },
+    { n: 'Le Menu Kebab', p: '12€', img: PIMG.p5, d: 'Le kebab signature + 1 frites/boulgour/salade + 1 boisson 33cl.' },
+    { n: 'Le Menu Yufka', p: '12,50€', img: PIMG.p4, d: 'Le wrap yufka + 1 frites/boulgour/salade + 1 boisson 33cl.' },
   ],
   'Frites & Boissons': [
     { n: 'Frites maison', p: '—', d: 'Frites fraîches et croustillantes, préparées maison.' },
@@ -407,12 +416,19 @@ export default function App() {
             <AnimatePresence mode="wait">
               <motion.div key={tab} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }} className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
                 {MENU[tab].map((item) => (
-                  <div key={item.n} className="group glass rounded-2xl p-6 hover:neon-border transition">
-                    <div className="flex items-baseline justify-between gap-4 mb-2">
-                      <h3 className="font-display text-xl text-white group-hover:text-[#9dff3c] transition">{item.n}</h3>
-                      <span className="font-display text-lg text-neon whitespace-nowrap">{item.p}</span>
+                  <div key={item.n} className="group glass rounded-2xl overflow-hidden hover:neon-border transition">
+                    {item.img && (
+                      <div className="h-44 overflow-hidden">
+                        <img src={item.img} alt={item.n} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                      </div>
+                    )}
+                    <div className="p-6">
+                      <div className="flex items-baseline justify-between gap-4 mb-2">
+                        <h3 className="font-display text-xl text-white group-hover:text-[#9dff3c] transition">{item.n}</h3>
+                        <span className="font-display text-lg text-neon whitespace-nowrap">{item.p}</span>
+                      </div>
+                      <p className="text-sm text-zinc-400 leading-relaxed">{item.d}</p>
                     </div>
-                    <p className="text-sm text-zinc-400 leading-relaxed">{item.d}</p>
                   </div>
                 ))}
               </motion.div>
