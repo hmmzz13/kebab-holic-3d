@@ -7,13 +7,12 @@ import {
   Phone, MapPin, Clock, Star, Menu as MenuIcon, X, ArrowRight, ArrowUpRight,
   ChevronLeft, ChevronRight, Wheat, Flame, Leaf, ShieldCheck, UtensilsCrossed,
   Zap, Umbrella, Dog, Users, ShoppingBag, Timer, Instagram, Facebook, Quote,
-  Navigation, FlaskConical, Plus,
+  Navigation, FlaskConical, Plus, Beef, Sandwich, CupSoda,
 } from 'lucide-react'
 
 // Vraie vidéo HD (broche de viande qui tourne) + secours + poster réel
-const HERO_VIDEO = 'https://assets.mixkit.co/videos/17701/17701-720.mp4'
-const HERO_VIDEO_ALT = 'https://cdn.coverr.co/videos/coverr-meat-grilling-outdoors-6025/1080p.mp4'
-const HERO_POSTER = 'https://images.pexels.com/photos/30328049/pexels-photo-30328049.png?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1600'
+// Photo bannière fournie par le client (assortiment KEBAB HOLIC)
+const HERO_IMG = 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/bimbnftw_imgi_77_image.webp'
 
 const LOGO = 'https://customer-assets.emergentagent.com/job_f829ae2d-0846-4b0a-8ac7-36a024f1f4a2/artifacts/tj4rtmfg_logo%20kebabholicc.jpg'
 const PHONE_DISPLAY = '03 88 12 31 43'
@@ -81,12 +80,12 @@ function StatCounter({ to, decimals = 0, suffix = '' }) {
 }
 
 const CATEGORIES = [
-  { name: 'Kebab', tag: 'Le Produit Pur 99,9%', img: IMG.sandwich },
-  { name: 'Yufka', tag: 'Le Rouleau Ultime', img: IMG.wrap },
-  { name: 'Assiettes', tag: 'Servies généreusement', img: IMG.plate },
-  { name: 'Menus', tag: 'Frites + boisson 33cl', img: IMG.rice },
-  { name: 'Frites', tag: 'Maison & croustillantes', img: IMG.fries },
-  { name: 'Boissons', tag: 'Fraîcheur 33cl', img: IMG.street },
+  { name: 'Kebabs', label: 'Kebab', tag: 'Le Produit Pur 99,9%', img: IMG.sandwich },
+  { name: 'Yufka / Wraps', label: 'Yufka', tag: 'Le Rouleau Ultime', img: IMG.wrap },
+  { name: 'Créations du Labo', label: 'Créations', tag: 'Bombe & Blue Bowl', img: IMG.rice },
+  { name: 'Spéciaux', label: 'Lahmacun & Tacos', tag: 'Les Spéciaux', img: IMG.grilled },
+  { name: 'Menus', label: 'Menus', tag: 'Frites + boisson 33cl', img: IMG.plate },
+  { name: 'Frites & Boissons', label: 'Frites & Boissons', tag: 'À côté', img: IMG.fries },
 ]
 
 const MENU = {
@@ -96,18 +95,41 @@ const MENU = {
     { n: 'El Patron', p: '8€', d: 'Döner poulet, crudités, salade, tomate, oignon, chou rouge, maïs, sauce blanche + hot maison.' },
     { n: 'Don Corleon', p: '9€', d: 'Döner mixte, crudités complet, sauce cocktail + extra feta.' },
   ],
-  Yufka: [
+  'Yufka / Wraps': [
     { n: 'Small Heath Wrap', p: '8,50€', d: 'Yufka poulet, crudités, salade, carotte, chou rouge, olive, sauce blanche maison.' },
     { n: 'Montana Wrap', p: '8,50€', d: 'Yufka bœuf, crudités, salade, tomate, oignon, carotte, maïs, olive, sauce cocktail + hot.' },
     { n: "Cap'n Cook Wrap", p: '8,50€', d: 'Yufka mixte, crudités, salade, tomate, oignon, chou rouge, sauce cocktail maison.' },
     { n: 'Blue Crystal Wrap', p: '9,50€', d: 'Yufka mixte, crudités complet, sauce blanche + hot + extra feta.' },
   ],
   'Créations du Labo': [
-    { n: 'Bombe Heisenberg', p: '10€', d: 'Notre formule exclusive : coque de pain garnie de viandes et fromages fondants au choix avec crudités.' },
+    { n: 'Bombe Heisenberg', p: '10€', d: 'Coque de pain garnie de viandes et fromages fondants au choix avec crudités. Menu à 13€.' },
     { n: 'The Blue Bowl', p: '12€', d: 'Formule déconstruite : viande au choix, riz ou boulgour, crudités fraîches et sauce signature.' },
-    { n: 'Lahmacun', p: '6€', d: 'La galette turque garnie. Disponible en menu à 12,50€ avec frites et boisson.' },
-    { n: 'Tacos / Escalope', p: '8,50€', d: 'Viande au choix : döner, viande hachée, escalope de poulet. Menu à 12,50€.' },
   ],
+  'Spéciaux': [
+    { n: 'Lahmacun', p: '6€', d: 'La galette turque garnie, fine et croustillante.' },
+    { n: 'Lahmacun Menu', p: '12,50€', d: 'Formule menu avec frites et boisson 33cl.' },
+    { n: 'Tacos', p: '8,50€', d: 'Viande au choix : döner, viande hachée ou escalope de poulet.' },
+    { n: 'Tacos Menu', p: '12,50€', d: 'Formule menu avec frites et boisson 33cl.' },
+    { n: 'Sandwich Escalope', p: '8,50€', d: 'Escalope de poulet panée maison, crudités et sauces. Menu à 12,50€.' },
+  ],
+  Menus: [
+    { n: 'Le Menu Kebab', p: '12€', d: 'Le kebab signature + 1 frites/boulgour/salade + 1 boisson 33cl.' },
+    { n: 'Le Menu Yufka', p: '12,50€', d: 'Le wrap yufka + 1 frites/boulgour/salade + 1 boisson 33cl.' },
+  ],
+  'Frites & Boissons': [
+    { n: 'Frites maison', p: '—', d: 'Frites fraîches et croustillantes, préparées maison.' },
+    { n: 'Extra frites ou feta', p: '+1€', d: 'Supplément à ajouter à n’importe quel produit.' },
+    { n: 'Boisson 33cl', p: '—', d: 'Sodas et boissons fraîches au choix (33cl), incluses dans les menus.' },
+  ],
+}
+
+const CAT_ICONS = {
+  Kebabs: Beef,
+  'Yufka / Wraps': Sandwich,
+  'Créations du Labo': FlaskConical,
+  'Spéciaux': Flame,
+  Menus: UtensilsCrossed,
+  'Frites & Boissons': CupSoda,
 }
 
 const ENGAGEMENTS = [
@@ -139,7 +161,7 @@ const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dima
 const NAV = [
   { label: 'Accueil', href: '#accueil' }, { label: 'À propos', href: '#apropos' },
   { label: 'Menu', href: '#produits' }, { label: 'Avis', href: '#avis' },
-  { label: 'Galerie', href: '#galerie' }, { label: 'Contact', href: '#infos' },
+  { label: 'Contact', href: '#infos' },
 ]
 
 function Stars({ n = 5, className = 'w-4 h-4' }) {
@@ -149,6 +171,16 @@ function Stars({ n = 5, className = 'w-4 h-4' }) {
         <Star key={i} className={`${className} ${i < n ? 'fill-[#9dff3c] text-[#9dff3c]' : 'text-zinc-700'}`} />
       ))}
     </div>
+  )
+}
+
+function StatusPill({ open, className = '' }) {
+  if (open === null || open === undefined) return null
+  return (
+    <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full ${open ? 'bg-[#9dff3c]/15 text-[#9dff3c]' : 'bg-red-500/15 text-red-400'} ${className}`}>
+      <span className={`w-2 h-2 rounded-full ${open ? 'bg-[#9dff3c] animate-pulse' : 'bg-red-400'}`} />
+      {open ? 'Ouvert · ferme à 23h00' : 'Fermé · ouvre à 11h30'}
+    </span>
   )
 }
 
@@ -162,6 +194,7 @@ export default function App() {
   const [rating, setRating] = useState(4.9)
   const [total, setTotal] = useState(143)
   const [rIndex, setRIndex] = useState(0)
+  const [open, setOpen] = useState(null)
   const today = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1
 
   const aboutRef = useRef(null)
@@ -181,6 +214,17 @@ export default function App() {
       document.body.style.overflow = ''
     }, 2300)
     return () => { clearTimeout(t); document.body.style.overflow = '' }
+  }, [])
+
+  useEffect(() => {
+    const calc = () => {
+      const n = new Date()
+      const m = n.getHours() * 60 + n.getMinutes()
+      setOpen(m >= 11 * 60 + 30 && m < 23 * 60)
+    }
+    calc()
+    const id = setInterval(calc, 60000)
+    return () => clearInterval(id)
   }, [])
 
   useEffect(() => {
@@ -255,10 +299,7 @@ export default function App() {
 
       <section id="accueil" className="relative min-h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <video className="w-full h-full object-cover animate-kenburns" autoPlay muted loop playsInline preload="auto" poster={HERO_POSTER}>
-            <source src={HERO_VIDEO} type="video/mp4" />
-            <source src={HERO_VIDEO_ALT} type="video/mp4" />
-          </video>
+          <img src={HERO_IMG} alt="Assortiment KEBAB HOLIC : assiette grillades, frites, bowl et wrap" className="w-full h-full object-cover animate-kenburns" />
         </div>
         <div className="absolute inset-0 z-[1] pointer-events-none grain opacity-40" />
         <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-black/90 via-black/55 to-black/25" />
@@ -278,7 +319,7 @@ export default function App() {
               <a href={PHONE_TEL} className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-[#9dff3c] hover:text-[#9dff3c] transition glass"><Phone className="w-4 h-4" /> Nous appeler</a>
               <a href="#produits" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-[#9dff3c] hover:text-[#9dff3c] transition glass">Voir le menu</a>
             </div>
-            <div className="mt-10 flex items-center gap-4"><Stars n={5} /><span className="text-sm text-zinc-300"><span className="text-white font-bold">4,9/5</span> · 143 avis Google</span></div>
+            <div className="mt-10 flex flex-wrap items-center gap-4"><Stars n={5} /><span className="text-sm text-zinc-300"><span className="text-white font-bold">4,9/5</span> · 143 avis Google</span><StatusPill open={open} /></div>
           </motion.div>
         </div>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
@@ -333,40 +374,51 @@ export default function App() {
             <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl">Le menu <span className="text-neon">#KEBABHOLIC</span></h2></Reveal>
             <Reveal i={2}><p className="text-zinc-500 mt-4 max-w-xl mx-auto">Des recettes signatures inventées au labo. Ou compose le tien au choix.</p></Reveal>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-5 mb-20">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-5 mb-16">
             {CATEGORIES.map((c, i) => (
               <Reveal key={c.name} i={i % 3}>
-                <div className="group relative rounded-2xl overflow-hidden ring-1 ring-white/10 h-56 md:h-64">
-                  <img src={c.img} alt={c.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <button onClick={() => { setTab(c.name); setTimeout(() => document.getElementById('menu-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60) }} className="group relative rounded-2xl overflow-hidden ring-1 ring-white/10 h-56 md:h-64 w-full text-left block">
+                  <img src={c.img} alt={c.label} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
                   <div className="absolute inset-0 group-hover:neon-border transition" />
+                  <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition"><span className="text-[10px] font-mono-lab font-bold bg-[#9dff3c] text-black px-2.5 py-1 rounded-full">VOIR ›</span></div>
                   <div className="absolute bottom-0 left-0 right-0 p-5">
                     <div className="font-mono-lab text-[10px] tracking-[0.25em] text-neon uppercase mb-1">{c.tag}</div>
-                    <h3 className="font-display text-2xl md:text-3xl text-white">{c.name}</h3>
+                    <h3 className="font-display text-2xl md:text-3xl text-white">{c.label}</h3>
                   </div>
-                </div>
+                </button>
               </Reveal>
             ))}
           </div>
-          <Reveal>
-            <div className="flex flex-wrap justify-center gap-2 mb-10">
-              {Object.keys(MENU).map((k) => (<button key={k} onClick={() => setTab(k)} className={`px-5 py-2.5 rounded-full text-sm font-semibold transition ${tab === k ? 'bg-[#9dff3c] text-black neon-glow' : 'glass text-zinc-300 hover:text-white'}`}>{k}</button>))}
-            </div>
-          </Reveal>
-          <AnimatePresence mode="wait">
-            <motion.div key={tab} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }} className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-              {MENU[tab].map((item) => (
-                <div key={item.n} className="group glass rounded-2xl p-6 hover:neon-border transition">
-                  <div className="flex items-baseline justify-between gap-4 mb-2">
-                    <h3 className="font-display text-xl text-white group-hover:text-[#9dff3c] transition">{item.n}</h3>
-                    <span className="font-display text-lg text-neon whitespace-nowrap">{item.p}</span>
+
+          <div id="menu-list" className="scroll-mt-24">
+            <Reveal>
+              <div className="flex gap-2 overflow-x-auto pb-2 mb-10 md:flex-wrap md:justify-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {Object.keys(MENU).map((k) => {
+                  const I = CAT_ICONS[k]
+                  return (
+                    <button key={k} onClick={() => setTab(k)} className={`inline-flex items-center gap-2 whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-semibold transition ${tab === k ? 'bg-[#9dff3c] text-black neon-glow' : 'glass text-zinc-300 hover:text-white'}`}>
+                      {I && <I className="w-4 h-4" />} {k}
+                    </button>
+                  )
+                })}
+              </div>
+            </Reveal>
+            <AnimatePresence mode="wait">
+              <motion.div key={tab} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }} className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+                {MENU[tab].map((item) => (
+                  <div key={item.n} className="group glass rounded-2xl p-6 hover:neon-border transition">
+                    <div className="flex items-baseline justify-between gap-4 mb-2">
+                      <h3 className="font-display text-xl text-white group-hover:text-[#9dff3c] transition">{item.n}</h3>
+                      <span className="font-display text-lg text-neon whitespace-nowrap">{item.p}</span>
+                    </div>
+                    <p className="text-sm text-zinc-400 leading-relaxed">{item.d}</p>
                   </div>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{item.d}</p>
-                </div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-          <Reveal><p className="text-center text-zinc-500 text-sm mt-10 font-mono-lab tracking-wide"><Plus className="inline w-4 h-4 text-neon" /> Menu : 1 frites/boulgour/salade + 1 boisson 33cl — Extra frites ou feta +1€</p></Reveal>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+            <Reveal><p className="text-center text-zinc-500 text-sm mt-10 font-mono-lab tracking-wide"><Plus className="inline w-4 h-4 text-neon" /> Menu : 1 frites/boulgour/salade + 1 boisson 33cl — Extra frites ou feta +1€</p></Reveal>
+          </div>
         </div>
       </section>
 
@@ -423,55 +475,6 @@ export default function App() {
         </div>
       </section>
 
-      <section className="relative py-28">
-        <div className="container">
-          <div className="text-center mb-14">
-            <Reveal><SectionTag>Nos engagements</SectionTag></Reveal>
-            <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl">La formule <span className="text-neon">99,9% pure</span></h2></Reveal>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {ENGAGEMENTS.map((e, i) => {
-              const Icon = e.icon
-              return (
-                <Reveal key={e.t} i={i % 3}>
-                  <div className="group glass rounded-2xl p-7 h-full hover:neon-border transition hover:-translate-y-1 duration-300">
-                    <div className="w-14 h-14 rounded-xl bg-[#9dff3c]/10 flex items-center justify-center mb-5 group-hover:bg-[#9dff3c] transition"><Icon className="w-7 h-7 text-[#9dff3c] group-hover:text-black transition" /></div>
-                    <h3 className="font-display text-xl text-white mb-2">{e.t}</h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">{e.d}</p>
-                  </div>
-                </Reveal>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section id="galerie" className="relative py-28">
-        <div className="container">
-          <div className="text-center mb-14">
-            <Reveal><SectionTag>Galerie</SectionTag></Reveal>
-            <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl">L’expérience en images</h2></Reveal>
-          </div>
-          <div className="columns-2 md:columns-3 lg:columns-4 gap-4">
-            {GALLERY.map((g, i) => (
-              <motion.button key={i} onClick={() => setLightbox(g.src)} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.5, delay: (i % 4) * 0.06 }} className={`group relative mb-4 w-full block rounded-2xl overflow-hidden ring-1 ring-white/10 ${g.tall ? 'aspect-[3/4]' : 'aspect-square'}`}>
-                <img src={g.src} alt={`Galerie KEBAB HOLIC ${i + 1}`} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center"><Plus className="w-8 h-8 text-[#9dff3c]" /></div>
-              </motion.button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <AnimatePresence>
-        {lightbox && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setLightbox(null)} className="fixed inset-0 z-[80] bg-black/95 backdrop-blur flex items-center justify-center p-6">
-            <button className="absolute top-6 right-6 text-white hover:text-[#9dff3c]" onClick={() => setLightbox(null)}><X className="w-8 h-8" /></button>
-            <motion.img initial={{ scale: 0.9 }} animate={{ scale: 1 }} src={lightbox} alt="" className="max-h-[85vh] max-w-[90vw] rounded-2xl ring-1 ring-[#9dff3c]/30 object-contain" onClick={(e) => e.stopPropagation()} />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <section className="relative py-24 bg-gradient-to-b from-transparent via-[#0a0d08] to-transparent">
         <div className="container">
           <div className="text-center mb-12">
@@ -512,7 +515,7 @@ export default function App() {
             </Reveal>
             <Reveal i={4}>
               <div className="glass rounded-2xl p-6 mt-6">
-                <div className="flex items-center gap-2 mb-4"><Clock className="w-5 h-5 text-[#9dff3c]" /><h3 className="font-display text-xl text-white">Horaires d’ouverture</h3></div>
+                <div className="flex items-center gap-2 mb-4"><Clock className="w-5 h-5 text-[#9dff3c]" /><h3 className="font-display text-xl text-white">Horaires d’ouverture</h3><StatusPill open={open} className="ml-auto" /></div>
                 <ul className="divide-y divide-white/5">
                   {DAYS.map((d, i) => (
                     <li key={d} className={`flex items-center justify-between py-2.5 text-sm ${i === today ? 'text-[#9dff3c] font-semibold' : 'text-zinc-300'}`}>
