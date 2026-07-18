@@ -7,7 +7,7 @@ import {
   Phone, MapPin, Clock, Star, Menu as MenuIcon, X, ArrowRight, ArrowUpRight,
   ChevronLeft, ChevronRight, Wheat, Flame, Leaf, ShieldCheck, UtensilsCrossed,
   Zap, Umbrella, Dog, Users, ShoppingBag, Timer, Instagram, Facebook, Quote,
-  Navigation, FlaskConical, Plus, Beef, Sandwich, CupSoda,
+  Navigation, FlaskConical, Plus, Beef, Sandwich, CupSoda, Drumstick, Cookie,
 } from 'lucide-react'
 
 // Vraie vidéo HD (broche de viande qui tourne) + secours + poster réel
@@ -21,6 +21,33 @@ const PIMG = {
   p3: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/gfwluovb_imgi_52_image.webp',
   p4: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/f3haf1zr_imgi_54_image.jpg',
   p5: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/ipdks6x5_imgi_125_image.jpg',
+}
+
+// Vraies photos des assiettes du client
+const ASSIMG = {
+  escalope: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/4qv9n0a2_imgi_142_image.webp',
+  adana: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/83v6t4s8_imgi_138_image.webp',
+  agneau: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/jiw4kpoy_imgi_139_image.webp',
+  mix: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/oxs03of1_imgi_140_image.webp',
+  cotelette: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/a89rjdqg_imgi_141_image.webp',
+  poulet: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/h8mys7j5_imgi_147_image.webp',
+  mixte: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/vnix5710_imgi_146_image%20%281%29.webp',
+  kofte: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/mdcod8f1_imgi_145_image%20%281%29.webp',
+}
+
+// Spéciaux, hamburgers & sandwichs (photos client)
+const SPIMG = {
+  lahmacunMenu: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/t5rj0k8w_imgi_128_image.jpg',
+  tacosMenu: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/9r21znl3_imgi_129_image.jpg',
+  hamburgerMenu: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/2e8wr0q7_imgi_133_image.jpg',
+  tacos: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/kptau3mu_imgi_130_image.webp',
+  sandwichAdana: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/k46o53dy_imgi_134_image.webp',
+}
+
+// Desserts (photos client)
+const DESIMG = {
+  rizaulait: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/7qak0riy_imgi_138_image%20%281%29.webp',
+  trilece: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/phy3w8ik_imgi_139_image%20%281%29.webp',
 }
 
 const LOGO = 'https://customer-assets.emergentagent.com/job_f829ae2d-0846-4b0a-8ac7-36a024f1f4a2/artifacts/tj4rtmfg_logo%20kebabholicc.jpg'
@@ -91,10 +118,12 @@ function StatCounter({ to, decimals = 0, suffix = '' }) {
 const CATEGORIES = [
   { name: 'Kebabs', label: 'Kebab', tag: 'Le Produit Pur 99,9%', img: IMG.sandwich },
   { name: 'Yufka / Wraps', label: 'Yufka', tag: 'Le Rouleau Ultime', img: IMG.wrap },
-  { name: 'Créations du Labo', label: 'Créations', tag: 'Bombe & Blue Bowl', img: IMG.rice },
-  { name: 'Spéciaux', label: 'Lahmacun & Tacos', tag: 'Les Spéciaux', img: IMG.grilled },
-  { name: 'Menus', label: 'Menus', tag: 'Frites + boisson 33cl', img: IMG.plate },
-  { name: 'Frites & Boissons', label: 'Frites & Boissons', tag: 'À côté', img: IMG.fries },
+  { name: 'Assiettes', label: 'Assiettes', tag: 'Grillades & côtelettes', img: ASSIMG.mix },
+  { name: 'Spéciaux', label: 'Lahmacun & Tacos', tag: 'Les Spéciaux', img: SPIMG.tacos },
+  { name: 'Hamburgers', label: 'Hamburgers', tag: 'Le classique gourmand', img: SPIMG.hamburgerMenu },
+  { name: 'Sandwichs', label: 'Sandwichs', tag: 'Grillés à la commande', img: SPIMG.sandwichAdana },
+  { name: 'Menus', label: 'Menus', tag: 'Frites + boisson 33cl', img: SPIMG.lahmacunMenu },
+  { name: 'Desserts', label: 'Desserts', tag: 'La touche sucrée', img: DESIMG.trilece },
 ]
 
 const MENU = {
@@ -110,35 +139,51 @@ const MENU = {
     { n: "Cap'n Cook Wrap", p: '8,50€', img: PIMG.p3, d: 'Yufka mixte, crudités, salade, tomate, oignon, chou rouge, sauce cocktail maison.' },
     { n: 'Blue Crystal Wrap', p: '9,50€', img: PIMG.p3, d: 'Yufka mixte, crudités complet, sauce blanche + hot + extra feta.' },
   ],
-  'Créations du Labo': [
-    { n: 'Bombe Heisenberg', p: '10€', d: 'Coque de pain garnie de viandes et fromages fondants au choix avec crudités. Menu à 13€.' },
-    { n: 'The Blue Bowl', p: '12€', d: 'Formule déconstruite : viande au choix, riz ou boulgour, crudités fraîches et sauce signature.' },
+  Assiettes: [
+    { n: 'Assiette Escalope de poulet', p: '13€', img: ASSIMG.escalope, d: 'Émincé de poulet grillé, frites, salade fraîche et boulgour.' },
+    { n: 'Assiette Poulet', p: '12€', img: ASSIMG.poulet, d: 'Émincé de poulet grillé, riz, salade fraîche et piment grillé.' },
+    { n: 'Assiette Kofte', p: '13€', img: ASSIMG.kofte, d: 'Köfte grillées (boulettes de viande épicées), riz, salade et piment grillé.' },
+    { n: 'Assiette Mixte', p: '12€', img: ASSIMG.mixte, d: 'Assortiment de viandes grillées, frites, salade fraîche et boulgour.' },
+    { n: 'Assiette Adana', p: '16,90€', img: ASSIMG.adana, d: 'Adana grillé (viande hachée épicée), boulgour, salade et piment grillé.' },
+    { n: 'Assiette Agneau', p: '16,90€', img: ASSIMG.agneau, d: 'Émincé d’agneau grillé, frites, salade et piment grillé.' },
+    { n: 'Assiette Côtelette', p: '16,90€', img: ASSIMG.cotelette, d: 'Côtelettes d’agneau grillées, boulgour, salade et piment grillé.' },
+    { n: 'Grillade Mix', p: '21,90€', img: ASSIMG.mix, d: 'Le grand plateau : assortiment de grillades, frites et boulgour, à partager.' },
   ],
   'Spéciaux': [
     { n: 'Lahmacun', p: '6€', d: 'La galette turque garnie, fine et croustillante.' },
-    { n: 'Lahmacun Menu', p: '12,50€', d: 'Formule menu avec frites et boisson 33cl.' },
-    { n: 'Tacos', p: '8,50€', d: 'Viande au choix : döner, viande hachée ou escalope de poulet.' },
-    { n: 'Tacos Menu', p: '12,50€', d: 'Formule menu avec frites et boisson 33cl.' },
+    { n: 'Lahmacun Menu', p: '12,50€', img: SPIMG.lahmacunMenu, d: 'Formule menu avec frites et boisson 33cl.' },
+    { n: 'Tacos', p: '8,50€', img: SPIMG.tacos, d: 'Viande au choix : döner, viande hachée ou escalope de poulet.' },
+    { n: 'Tacos Menu', p: '12,50€', img: SPIMG.tacosMenu, d: 'Formule menu avec frites et boisson 33cl.' },
+  ],
+  Hamburgers: [
+    { n: 'Hamburger', p: '6,50€', d: 'Steak haché grillé, cheddar, crudités fraîches et sauce maison.' },
+    { n: 'Hamburger Menu', p: '10,50€', img: SPIMG.hamburgerMenu, d: 'Le hamburger + frites + boisson 33cl.' },
+  ],
+  Sandwichs: [
+    { n: 'Sandwich Adana', p: '9€', img: SPIMG.sandwichAdana, d: 'Adana grillé (viande hachée épicée), crudités fraîches et sauces maison.' },
+    { n: 'Sandwich Agneau', p: '9€', d: 'Émincé d’agneau grillé, crudités fraîches et sauces maison.' },
     { n: 'Sandwich Escalope', p: '8,50€', d: 'Escalope de poulet panée maison, crudités et sauces. Menu à 12,50€.' },
   ],
   Menus: [
     { n: 'Le Menu Kebab', p: '12€', img: PIMG.p5, d: 'Le kebab signature + 1 frites/boulgour/salade + 1 boisson 33cl.' },
     { n: 'Le Menu Yufka', p: '12,50€', img: PIMG.p4, d: 'Le wrap yufka + 1 frites/boulgour/salade + 1 boisson 33cl.' },
+    { n: 'Menu Enfant', p: '7,50€', d: 'Un menu pensé pour les plus petits : un plat au choix, frites et une boisson.' },
   ],
-  'Frites & Boissons': [
-    { n: 'Frites maison', p: '—', d: 'Frites fraîches et croustillantes, préparées maison.' },
-    { n: 'Extra frites ou feta', p: '+1€', d: 'Supplément à ajouter à n’importe quel produit.' },
-    { n: 'Boisson 33cl', p: '—', d: 'Sodas et boissons fraîches au choix (33cl), incluses dans les menus.' },
+  Desserts: [
+    { n: 'Riz au lait', p: '4,50€', img: DESIMG.rizaulait, d: 'Riz au lait maison gratiné, doux et réconfortant.' },
+    { n: 'Trilece', p: '4,50€', img: DESIMG.trilece, d: 'Gâteau turc aux trois laits, moelleux et nappé de caramel.' },
   ],
 }
 
 const CAT_ICONS = {
   Kebabs: Beef,
   'Yufka / Wraps': Sandwich,
-  'Créations du Labo': FlaskConical,
+  Assiettes: Drumstick,
   'Spéciaux': Flame,
+  Hamburgers: Beef,
+  Sandwichs: Sandwich,
   Menus: UtensilsCrossed,
-  'Frites & Boissons': CupSoda,
+  Desserts: Cookie,
 }
 
 const ENGAGEMENTS = [
@@ -338,20 +383,7 @@ export default function App() {
       </section>
 
       <section id="apropos" ref={aboutRef} className="relative py-28 overflow-hidden">
-        <div className="container grid lg:grid-cols-2 gap-14 items-center">
-          <Reveal>
-            <div className="relative">
-              <div className="absolute -inset-3 rounded-3xl bg-[#9dff3c]/10 blur-2xl" />
-              <motion.div style={{ y: aboutY }} className="relative rounded-3xl overflow-hidden ring-1 ring-white/10">
-                <img src={IMG.chefSkewer} alt="Préparation maison KEBAB HOLIC" className="w-full h-[520px] object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                <div className="absolute bottom-5 left-5 glass rounded-2xl px-5 py-4 neon-border">
-                  <div className="font-display text-4xl text-neon"><StatCounter to={100} suffix="%" /></div>
-                  <div className="text-xs text-zinc-300 tracking-wide">Fait maison</div>
-                </div>
-              </motion.div>
-            </div>
-          </Reveal>
+        <div className="container max-w-3xl mx-auto text-center">
           <div>
             <Reveal><SectionTag>À propos</SectionTag></Reveal>
             <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl leading-tight mb-6">Une passion pour le <span className="text-neon">vrai kebab</span></h2></Reveal>
