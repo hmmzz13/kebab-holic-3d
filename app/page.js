@@ -42,6 +42,11 @@ const SPIMG = {
   hamburgerMenu: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/2e8wr0q7_imgi_133_image.jpg',
   tacos: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/kptau3mu_imgi_130_image.webp',
   sandwichAdana: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/k46o53dy_imgi_134_image.webp',
+  lahmacun: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/0kox553j_imgi_127_image.webp',
+  hamburger: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/mkv143yj_imgi_132_image.webp',
+  sandwichAgneau: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/avegxveg_imgi_135_image.webp',
+  sandwichEscalope: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/j0dt6kjn_imgi_133_image%20%281%29.webp',
+  menuEnfant: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/ak9lugvl_imgi_146_image.webp',
 }
 
 // Desserts (photos client)
@@ -116,8 +121,8 @@ function StatCounter({ to, decimals = 0, suffix = '' }) {
 }
 
 const CATEGORIES = [
-  { name: 'Kebabs', label: 'Kebab', tag: 'Le Produit Pur 99,9%', img: IMG.sandwich },
-  { name: 'Yufka / Wraps', label: 'Yufka', tag: 'Le Rouleau Ultime', img: IMG.wrap },
+  { name: 'Kebabs', label: 'Kebab', tag: 'Le Produit Pur 99,9%', img: PIMG.p1 },
+  { name: 'Yufka / Wraps', label: 'Yufka', tag: 'Le Rouleau Ultime', img: PIMG.p3 },
   { name: 'Assiettes', label: 'Assiettes', tag: 'Grillades & côtelettes', img: ASSIMG.mix },
   { name: 'Spéciaux', label: 'Lahmacun & Tacos', tag: 'Les Spéciaux', img: SPIMG.tacos },
   { name: 'Hamburgers', label: 'Hamburgers', tag: 'Le classique gourmand', img: SPIMG.hamburgerMenu },
@@ -150,24 +155,24 @@ const MENU = {
     { n: 'Grillade Mix', p: '21,90€', img: ASSIMG.mix, d: 'Le grand plateau : assortiment de grillades, frites et boulgour, à partager.' },
   ],
   'Spéciaux': [
-    { n: 'Lahmacun', p: '6€', d: 'La galette turque garnie, fine et croustillante.' },
+    { n: 'Lahmacun', p: '6€', img: SPIMG.lahmacun, d: 'La galette turque garnie, fine et croustillante.' },
     { n: 'Lahmacun Menu', p: '12,50€', img: SPIMG.lahmacunMenu, d: 'Formule menu avec frites et boisson 33cl.' },
     { n: 'Tacos', p: '8,50€', img: SPIMG.tacos, d: 'Viande au choix : döner, viande hachée ou escalope de poulet.' },
     { n: 'Tacos Menu', p: '12,50€', img: SPIMG.tacosMenu, d: 'Formule menu avec frites et boisson 33cl.' },
   ],
   Hamburgers: [
-    { n: 'Hamburger', p: '6,50€', d: 'Steak haché grillé, cheddar, crudités fraîches et sauce maison.' },
+    { n: 'Hamburger', p: '6,50€', img: SPIMG.hamburger, d: 'Steak haché grillé, cheddar, crudités fraîches et sauce maison.' },
     { n: 'Hamburger Menu', p: '10,50€', img: SPIMG.hamburgerMenu, d: 'Le hamburger + frites + boisson 33cl.' },
   ],
   Sandwichs: [
     { n: 'Sandwich Adana', p: '9€', img: SPIMG.sandwichAdana, d: 'Adana grillé (viande hachée épicée), crudités fraîches et sauces maison.' },
-    { n: 'Sandwich Agneau', p: '9€', d: 'Émincé d’agneau grillé, crudités fraîches et sauces maison.' },
-    { n: 'Sandwich Escalope', p: '8,50€', d: 'Escalope de poulet panée maison, crudités et sauces. Menu à 12,50€.' },
+    { n: 'Sandwich Agneau', p: '9€', img: SPIMG.sandwichAgneau, d: 'Émincé d’agneau grillé, crudités fraîches et sauces maison.' },
+    { n: 'Sandwich Escalope', p: '8,50€', img: SPIMG.sandwichEscalope, d: 'Escalope de poulet panée maison, crudités et sauces. Menu à 12,50€.' },
   ],
   Menus: [
     { n: 'Le Menu Kebab', p: '12€', img: PIMG.p5, d: 'Le kebab signature + 1 frites/boulgour/salade + 1 boisson 33cl.' },
     { n: 'Le Menu Yufka', p: '12,50€', img: PIMG.p4, d: 'Le wrap yufka + 1 frites/boulgour/salade + 1 boisson 33cl.' },
-    { n: 'Menu Enfant', p: '7,50€', d: 'Un menu pensé pour les plus petits : un plat au choix, frites et une boisson.' },
+    { n: 'Menu Enfant', p: '7,50€', img: SPIMG.menuEnfant, d: 'Un menu pensé pour les plus petits : un plat au choix, frites et une boisson.' },
   ],
   Desserts: [
     { n: 'Riz au lait', p: '4,50€', img: DESIMG.rizaulait, d: 'Riz au lait maison gratiné, doux et réconfortant.' },
