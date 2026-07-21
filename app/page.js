@@ -57,11 +57,11 @@ const DESIMG = {
 
 // Nouveaux plats ajoutés par le client (photos fournies)
 const NEWIMG = {
-  bombeHeisenberg: '/menu-ajouts/bombe-heisenberg.webp',
-  lahmacunViande: '/menu-ajouts/lahmacun-viande.webp',
-  assietteFalafel: '/menu-ajouts/assiette-falafel.webp',
-  blueBowl: '/menu-ajouts/the-blue-bowl.webp',
-  brochetteAgneau: '/menu-ajouts/brochette-agneau.webp',
+  bombeHeisenberg: '/bombe-heisenberg.webp',
+  lahmacunViande: '/lahmacun-viande.webp',
+  assietteFalafel: '/assiette-falafel.webp',
+  blueBowl: '/the-blue-bowl.webp',
+  brochetteAgneau: '/brochette-agneau.webp',
 }
 
 const LOGO = 'https://customer-assets.emergentagent.com/job_f829ae2d-0846-4b0a-8ac7-36a024f1f4a2/artifacts/tj4rtmfg_logo%20kebabholicc.jpg'
