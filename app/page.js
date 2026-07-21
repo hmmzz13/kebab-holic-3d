@@ -55,6 +55,15 @@ const DESIMG = {
   trilece: 'https://customer-assets-gfyr7b9c.emergentagent.net/job_holic-3d-showcase/artifacts/phy3w8ik_imgi_139_image%20%281%29.webp',
 }
 
+// Nouveaux plats ajoutés par le client (photos fournies)
+const NEWIMG = {
+  bombeHeisenberg: '/menu-ajouts/bombe-heisenberg.webp',
+  lahmacunViande: '/menu-ajouts/lahmacun-viande.webp',
+  assietteFalafel: '/menu-ajouts/assiette-falafel.webp',
+  blueBowl: '/menu-ajouts/the-blue-bowl.webp',
+  brochetteAgneau: '/menu-ajouts/brochette-agneau.webp',
+}
+
 const LOGO = 'https://customer-assets.emergentagent.com/job_f829ae2d-0846-4b0a-8ac7-36a024f1f4a2/artifacts/tj4rtmfg_logo%20kebabholicc.jpg'
 const PHONE_DISPLAY = '03 88 12 31 43'
 const PHONE_TEL = 'tel:+33388123143'
@@ -137,6 +146,7 @@ const MENU = {
     { n: 'Heisenberg', p: '8€', img: PIMG.p2, d: 'Döner bœuf, crudités, salade, tomate, oignon, carotte, maïs, olive, sauce hot maison.' },
     { n: 'El Patron', p: '8€', img: PIMG.p1, d: 'Döner poulet, crudités, salade, tomate, oignon, chou rouge, maïs, sauce blanche + hot maison.' },
     { n: 'Don Corleon', p: '9€', img: PIMG.p1, d: 'Döner mixte, crudités complet, sauce cocktail + extra feta.' },
+    { n: 'Bombe Heisenberg', p: '10€', img: NEWIMG.bombeHeisenberg, d: 'Pain façon bombe garni de döner bœuf effiloché et fromage fondant filant.' },
   ],
   'Yufka / Wraps': [
     { n: 'Small Heath Wrap', p: '8,50€', img: PIMG.p3, d: 'Yufka poulet, crudités, salade, carotte, chou rouge, olive, sauce blanche maison.' },
@@ -153,12 +163,16 @@ const MENU = {
     { n: 'Assiette Agneau', p: '16,90€', img: ASSIMG.agneau, d: 'Émincé d’agneau grillé, frites, salade et piment grillé.' },
     { n: 'Assiette Côtelette', p: '16,90€', img: ASSIMG.cotelette, d: 'Côtelettes d’agneau grillées, boulgour, salade et piment grillé.' },
     { n: 'Grillade Mix', p: '21,90€', img: ASSIMG.mix, d: 'Le grand plateau : assortiment de grillades, frites et boulgour, à partager.' },
+    { n: 'Assiette Falafel', p: '11€', img: NEWIMG.assietteFalafel, d: 'Falafels maison, frites, salade fraîche et houmous.' },
+    { n: 'Assiette Brochette d\u2019Agneau', p: '16,90€', img: NEWIMG.brochetteAgneau, d: 'Brochettes d\u2019agneau grillées, boulgour, crudités et pain pita.' },
   ],
   'Spéciaux': [
     { n: 'Lahmacun', p: '6€', img: SPIMG.lahmacun, d: 'La galette turque garnie, fine et croustillante.' },
     { n: 'Lahmacun Menu', p: '12,50€', img: SPIMG.lahmacunMenu, d: 'Formule menu avec frites et boisson 33cl.' },
     { n: 'Tacos', p: '8,50€', img: SPIMG.tacos, d: 'Viande au choix : döner, viande hachée ou escalope de poulet.' },
     { n: 'Tacos Menu', p: '12,50€', img: SPIMG.tacosMenu, d: 'Formule menu avec frites et boisson 33cl.' },
+    { n: 'Lahmacun avec viande', p: '9€', img: NEWIMG.lahmacunViande, d: 'La galette turque garnie, généreusement recouverte de viande grillée.' },
+    { n: 'The Blue Bowl', p: '12€', img: NEWIMG.blueBowl, d: 'Riz, poulet croustillant, sauce maison et herbes fraîches.' },
   ],
   Hamburgers: [
     { n: 'Hamburger', p: '6,50€', img: SPIMG.hamburger, d: 'Steak haché grillé, cheddar, crudités fraîches et sauce maison.' },
