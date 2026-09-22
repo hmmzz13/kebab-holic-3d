@@ -265,7 +265,7 @@ export default function App() {
   const [lightbox, setLightbox] = useState(null)
   const [reviews, setReviews] = useState(null)
   const [rating, setRating] = useState(4.9)
-  const [total, setTotal] = useState(143)
+  const [total, setTotal] = useState(219)
   const [rIndex, setRIndex] = useState(0)
   const [open, setOpen] = useState(null)
   const today = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1
@@ -392,7 +392,7 @@ export default function App() {
               <a href={PHONE_TEL} className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-[#9dff3c] hover:text-[#9dff3c] transition glass"><Phone className="w-4 h-4" /> Nous appeler</a>
               <a href="#produits" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-[#9dff3c] hover:text-[#9dff3c] transition glass">Voir le menu</a>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-4"><Stars n={5} /><span className="text-sm text-zinc-300"><span className="text-white font-bold">4,9/5</span> · 143 avis Google</span><StatusPill open={open} /></div>
+            <div className="mt-10 flex flex-wrap items-center gap-4"><Stars n={5} /><span className="text-sm text-zinc-300"><span className="text-white font-bold">4,9/5</span> · {total} avis Google</span><StatusPill open={open} /></div>
           </motion.div>
         </div>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
@@ -415,7 +415,7 @@ export default function App() {
             </Reveal>
             <Reveal i={3}>
               <div className="mt-9 grid grid-cols-3 gap-4">
-                {[{ v: 4.9, d: 1, s: '/5', l: 'Note Google' }, { v: 143, d: 0, s: '+', l: 'Avis clients' }, { v: 7, d: 0, s: 'j/7', l: 'Ouvert' }].map((st, k) => (
+                {[{ v: 4.9, d: 1, s: '/5', l: 'Note Google' }, { v: total, d: 0, s: '+', l: 'Avis clients' }, { v: 7, d: 0, s: 'j/7', l: 'Ouvert' }].map((st, k) => (
                   <div key={k} className="glass rounded-2xl p-4 text-center">
                     <div className="font-display text-3xl text-white"><StatCounter to={st.v} decimals={st.d} suffix={st.s} /></div>
                     <div className="text-[11px] text-zinc-500 tracking-wide mt-1 uppercase">{st.l}</div>
