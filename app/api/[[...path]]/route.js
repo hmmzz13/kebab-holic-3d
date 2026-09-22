@@ -15,7 +15,7 @@ export async function OPTIONS() {
 // the live Google Places API key / Elfsight widget are being configured).
 const FALLBACK = {
   rating: 4.9,
-  total: 143,
+  total: 219,
   source: 'static',
   reviews: [
     {
@@ -65,6 +65,30 @@ const FALLBACK = {
       text: "Très bon kebab fait maison, ambiance sympa sur la terrasse. Je recommande le Blue Crystal Wrap, un délice. Accueil chaleureux.",
       initial: 'Y',
       color: '#c23a6b',
+    },
+    {
+      author: 'Canli Mustafa',
+      rating: 5,
+      time: 'il y a 3 semaines',
+      text: "Tout fait maison, le pain, le yufka, les broches de viande faites sur place, produit de qualité. Nouveau propriétaire très serviable avec le sourire. Très bonne expérience, lieu très propre, comptoir nickel, vraiment impressionné moi qui suis venu par hasard... À essayer.",
+      initial: 'C',
+      color: '#4a90d9',
+    },
+    {
+      author: 'Mustafa Dukan',
+      rating: 5,
+      time: 'il y a 2 semaines',
+      text: "Très bonne ambiance, serveur souriant. Kebab super bon surtout le poulet fait maison. Je recommande.",
+      initial: 'M',
+      color: '#e0a02e',
+    },
+    {
+      author: 'Atilla Balci',
+      rating: 5,
+      time: 'il y a 1 mois',
+      text: "Super restaurant, très bon accueil. Je conseille vivement de venir passer un magnifique moment en mangeant sur leur terrasse.",
+      initial: 'A',
+      color: '#5bb87f',
     },
   ],
 }
