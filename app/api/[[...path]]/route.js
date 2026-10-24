@@ -15,7 +15,7 @@ export async function OPTIONS() {
 // the live Google Places API key / Elfsight widget are being configured).
 const FALLBACK = {
   rating: 4.9,
-  total: 219,
+  total: 232,
   source: 'static',
   reviews: [
     {
