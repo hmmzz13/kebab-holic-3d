@@ -7,7 +7,7 @@ import {
   Phone, MapPin, Clock, Star, Menu as MenuIcon, X, ArrowRight, ArrowUpRight,
   ChevronLeft, ChevronRight, Wheat, Flame, Leaf, ShieldCheck, UtensilsCrossed,
   Zap, Umbrella, Dog, Users, ShoppingBag, Timer, Instagram, Facebook, Quote,
-  Navigation, FlaskConical, Plus, Beef, Sandwich, CupSoda, Drumstick, Cookie,
+  Navigation, FlaskConical, Plus, Beef, Sandwich, CupSoda, Drumstick, Cookie, Pizza,
 } from 'lucide-react'
 
 // Vraie vidéo HD (broche de viande qui tourne) + secours + poster réel
@@ -134,6 +134,7 @@ const CATEGORIES = [
   { name: 'Yufka / Wraps', label: 'Yufka', tag: 'Le Rouleau Ultime', img: PIMG.p3 },
   { name: 'Assiettes', label: 'Assiettes', tag: 'Grillades & côtelettes', img: ASSIMG.mix },
   { name: 'Spéciaux', label: 'Lahmacun & Tacos', tag: 'Les Spéciaux', img: SPIMG.tacos },
+  { name: 'Pide / Pizza', label: 'Pide & Pizza', tag: 'Prochainement', img: SPIMG.lahmacun },
   { name: 'Hamburgers', label: 'Hamburgers', tag: 'Le classique gourmand', img: SPIMG.hamburgerMenu },
   { name: 'Sandwichs', label: 'Sandwichs', tag: 'Grillés à la commande', img: SPIMG.sandwichAdana },
   { name: 'Menus', label: 'Menus', tag: 'Frites + boisson 33cl', img: SPIMG.lahmacunMenu },
@@ -174,6 +175,10 @@ const MENU = {
     { n: 'Lahmacun avec viande', p: '9€', img: NEWIMG.lahmacunViande, d: 'La galette turque garnie, généreusement recouverte de viande grillée.' },
     { n: 'The Blue Bowl', p: '12€', img: NEWIMG.blueBowl, d: 'Riz, poulet croustillant, sauce maison et herbes fraîches.' },
   ],
+  'Pide / Pizza': [
+    { n: 'Pide', p: 'Prochainement', d: 'La pide turque, pâte fine façon barquette, garnie et cuite au four.' },
+    { n: 'Pizza', p: 'Prochainement', d: 'Notre pizza maison, bientôt à la carte.' },
+  ],
   Hamburgers: [
     { n: 'Hamburger', p: '6,50€', img: SPIMG.hamburger, d: 'Steak haché grillé, cheddar, crudités fraîches et sauce maison.' },
     { n: 'Hamburger Menu', p: '10,50€', img: SPIMG.hamburgerMenu, d: 'Le hamburger + frites + boisson 33cl.' },
@@ -199,6 +204,7 @@ const CAT_ICONS = {
   'Yufka / Wraps': Sandwich,
   Assiettes: Drumstick,
   'Spéciaux': Flame,
+  'Pide / Pizza': Pizza,
   Hamburgers: Beef,
   Sandwichs: Sandwich,
   Menus: UtensilsCrossed,
@@ -265,7 +271,7 @@ export default function App() {
   const [lightbox, setLightbox] = useState(null)
   const [reviews, setReviews] = useState(null)
   const [rating, setRating] = useState(4.9)
-  const [total, setTotal] = useState(219)
+  const [total, setTotal] = useState(232)
   const [rIndex, setRIndex] = useState(0)
   const [open, setOpen] = useState(null)
   const today = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1
