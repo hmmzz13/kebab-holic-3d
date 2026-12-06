@@ -271,7 +271,7 @@ export default function App() {
   const [lightbox, setLightbox] = useState(null)
   const [reviews, setReviews] = useState(null)
   const [rating, setRating] = useState(4.9)
-  const [total, setTotal] = useState(232)
+  const [total, setTotal] = useState(240)
   const [rIndex, setRIndex] = useState(0)
   const [open, setOpen] = useState(null)
   const today = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1
@@ -398,7 +398,7 @@ export default function App() {
               <a href={PHONE_TEL} className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-[#9dff3c] hover:text-[#9dff3c] transition glass"><Phone className="w-4 h-4" /> Nous appeler</a>
               <a href="#produits" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-white font-semibold hover:border-[#9dff3c] hover:text-[#9dff3c] transition glass">Voir le menu</a>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-4"><Stars n={5} /><span className="text-sm text-zinc-300"><span className="text-white font-bold">4,9/5</span> · {total} avis Google</span><StatusPill open={open} /></div>
+            <div className="mt-10 flex flex-wrap items-center gap-4"><Stars n={5} /><span className="text-sm text-zinc-300"><span className="text-white font-bold">4,9/5</span> · +{total} avis Google</span><StatusPill open={open} /></div>
           </motion.div>
         </div>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
@@ -491,6 +491,28 @@ export default function App() {
               </motion.div>
             </AnimatePresence>
             <Reveal><p className="text-center text-zinc-500 text-sm mt-10 font-mono-lab tracking-wide"><Plus className="inline w-4 h-4 text-neon" /> Menu : 1 frites/boulgour/salade + 1 boisson 33cl — Extra frites ou feta +1€</p></Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="restaurant" className="relative py-24">
+        <div className="container">
+          <div className="text-center mb-12">
+            <Reveal><SectionTag>Le restaurant</SectionTag></Reveal>
+            <Reveal i={1}><h2 className="font-display text-4xl md:text-5xl">Venez manger <span className="text-neon">sur place</span></h2></Reveal>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              { src: '/restaurant/salle-comptoir.webp', alt: 'Salle et comptoir du Kebab Holic' },
+              { src: '/restaurant/salle-tables.webp', alt: 'Salle du restaurant Kebab Holic' },
+              { src: '/restaurant/terrasse.webp', alt: 'Terrasse du Kebab Holic' },
+            ].map((ph, k) => (
+              <Reveal key={k} i={k}>
+                <div className="glass rounded-2xl overflow-hidden aspect-[4/3] group">
+                  <img src={ph.src} alt={ph.alt} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
