@@ -134,7 +134,7 @@ const CATEGORIES = [
   { name: 'Yufka / Wraps', label: 'Yufka', tag: 'Le Rouleau Ultime', img: PIMG.p3 },
   { name: 'Assiettes', label: 'Assiettes', tag: 'Grillades & côtelettes', img: ASSIMG.mix },
   { name: 'Spéciaux', label: 'Lahmacun & Tacos', tag: 'Les Spéciaux', img: SPIMG.tacos },
-  { name: 'Pide / Pizza', label: 'Pide & Pizza', tag: 'Prochainement', img: SPIMG.lahmacun },
+  { name: 'Pide', label: 'Pide', tag: 'Prochainement', img: SPIMG.lahmacun },
   { name: 'Hamburgers', label: 'Hamburgers', tag: 'Le classique gourmand', img: SPIMG.hamburgerMenu },
   { name: 'Sandwichs', label: 'Sandwichs', tag: 'Grillés à la commande', img: SPIMG.sandwichAdana },
   { name: 'Menus', label: 'Menus', tag: 'Frites + boisson 33cl', img: SPIMG.lahmacunMenu },
@@ -175,9 +175,8 @@ const MENU = {
     { n: 'Lahmacun avec viande', p: '9€', img: NEWIMG.lahmacunViande, d: 'La galette turque garnie, généreusement recouverte de viande grillée.' },
     { n: 'The Blue Bowl', p: '12€', img: NEWIMG.blueBowl, d: 'Riz, poulet croustillant, sauce maison et herbes fraîches.' },
   ],
-  'Pide / Pizza': [
+  'Pide': [
     { n: 'Pide', p: 'Prochainement', d: 'La pide turque, pâte fine façon barquette, garnie et cuite au four.' },
-    { n: 'Pizza', p: 'Prochainement', d: 'Notre pizza maison, bientôt à la carte.' },
   ],
   Hamburgers: [
     { n: 'Hamburger', p: '6,50€', img: SPIMG.hamburger, d: 'Steak haché grillé, cheddar, crudités fraîches et sauce maison.' },
@@ -204,7 +203,7 @@ const CAT_ICONS = {
   'Yufka / Wraps': Sandwich,
   Assiettes: Drumstick,
   'Spéciaux': Flame,
-  'Pide / Pizza': Pizza,
+  'Pide': Pizza,
   Hamburgers: Beef,
   Sandwichs: Sandwich,
   Menus: UtensilsCrossed,
